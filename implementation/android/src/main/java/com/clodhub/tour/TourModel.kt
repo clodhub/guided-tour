@@ -1,4 +1,4 @@
-package ae.tour
+package com.clodhub.tour
 
 import kotlin.math.hypot
 import kotlin.math.max

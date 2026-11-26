@@ -11,9 +11,9 @@ No installer settings. The application supplies a lessons file (`{ "format": 1, 
 ## Artefacts and dependencies
 `component.json` maps every `implementation/` source into `components/guided-tour/`:
 
-- `implementation/android/src/main/java/ae/tour/LessonsJson.kt` -> `components/guided-tour/android/src/main/java/ae/tour/LessonsJson.kt`
-- `implementation/android/src/main/java/ae/tour/TourModel.kt` -> `components/guided-tour/android/src/main/java/ae/tour/TourModel.kt`
-- `implementation/android/src/main/java/ae/tour/TourOverlay.kt` -> `components/guided-tour/android/src/main/java/ae/tour/TourOverlay.kt`
+- `implementation/android/src/main/java/com/clodhub/tour/LessonsJson.kt` -> `components/guided-tour/android/src/main/java/com/clodhub/tour/LessonsJson.kt`
+- `implementation/android/src/main/java/com/clodhub/tour/TourModel.kt` -> `components/guided-tour/android/src/main/java/com/clodhub/tour/TourModel.kt`
+- `implementation/android/src/main/java/com/clodhub/tour/TourOverlay.kt` -> `components/guided-tour/android/src/main/java/com/clodhub/tour/TourOverlay.kt`
 - `implementation/apple/Sources/TourModel.swift` -> `components/guided-tour/apple/Sources/TourModel.swift`
 - `implementation/apple/Sources/TourOverlay.swift` -> `components/guided-tour/apple/Sources/TourOverlay.swift`
 - `implementation/web/tour-model.ts` -> `components/guided-tour/web/tour-model.ts`
@@ -24,12 +24,12 @@ Dependencies: none.
 `tools.lock.json` pins verification tools: node 26.5, python3 3.12, swiftc 6.4, xcrun 72, kotlinc 2.2, java 26.0. Licence wording remains deferred.
 
 ## Provided interfaces
-- `interfaces/guided-tour.json` defines `guided-tour` (ae/guided-tour) version 1.0.0 as an OpenRPC 1.3.2 document: one method per web function and per operation of the tour `createTour` returns (`Tour.want` and so on), each description naming the Swift and Kotlin form, with the lessons file, storage keys, the step on show and the ring geometry as JSON Schema 2020-12 under `components.schemas`. Storage, translation lookups, the controls builders and DOM nodes are described as host values, not serialised.
+- `interfaces/guided-tour.json` defines `guided-tour` (com.clodhub/guided-tour) version 1.0.0 as an OpenRPC 1.3.2 document: one method per web function and per operation of the tour `createTour` returns (`Tour.want` and so on), each description naming the Swift and Kotlin form, with the lessons file, storage keys, the step on show and the ring geometry as JSON Schema 2020-12 under `components.schemas`. Storage, translation lookups, the controls builders and DOM nodes are described as host values, not serialised.
 
 ## Required interfaces
-- `controls` (ae/controls) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the controls component's OpenRPC document; the card uses its `panel` and `button` (web) and `Panel` with the controls theme (Swift, Kotlin).
-- `preferences` (ae/preferences) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the preferences component's document; the device's choice to be guided belongs there, so pass the same storage and keys to the tour.
-- `language` (ae/language) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the translations component's document; its lookup over the current messages is the tour's `translate`.
+- `controls` (com.clodhub/controls) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the controls component's OpenRPC document; the card uses its `panel` and `button` (web) and `Panel` with the controls theme (Swift, Kotlin).
+- `preferences` (com.clodhub/preferences) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the preferences component's document; the device's choice to be guided belongs there, so pass the same storage and keys to the tour.
+- `language` (com.clodhub/language) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the translations component's document; its lookup over the current messages is the tour's `translate`.
 
 ## Integration
 Web: `createTour({ lessons: parseLessons(text), storage: localStorage, translate })`, where `translate` is the `language` component's `lookup` over the current messages (a missing key shows as itself, so a gap is visible); `mountTour({ tour, ui: controls, translate })` draws the overlay using the `controls` component's `panel` and `button` and finds elements marked `data-guide="name"`; link `web/tour.css` after the controls' CSS. Ask `tour.setEnabled(true or false)` once, from the application's own question (the recipe asks whether the person is a beginner); call `tour.want(id)` when a lesson's moment comes (a screen shown, an event happened), `tour.screenChanged(name)` when the screen changes, and hold play for everyone while `tour.holding()` (`onChange` tells you). Apple: compile `TourModel.swift` anywhere and `TourOverlay.swift` in UIKit targets with the theme and controls Swift files; mark elements with `.tourAnchor("name")` and put `.tourHost(tour, buttons:)` over the content; `UserDefaultsTourStorage` keeps progress. Android: add `TourModel.kt`, `LessonsJson.kt` and `TourOverlay.kt` to a Compose module with the theme and controls Kotlin files; `LessonsJson.parse`, `PreferencesTourStorage`, `Modifier.tourAnchor` and `TourHost`. Only the storage shape of the `preferences` component (get, set, remove of a string key) is shared today: its fixed list of preference names has no guidance flag, so the tour keeps its two kinds of key through the same storage object (see the report: a `guided` preference name could be added).

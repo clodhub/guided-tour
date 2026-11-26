@@ -7,19 +7,19 @@
   "focus": "component",
   "definitions": [
     {
-      "id": "clodhub.guided-tour",
+      "id": "com.clodhub.guided-tour",
       "name": "Guided tour",
       "kind": "component",
       "status": "example",
-      "package": "clodhub/guided-tour",
-      "version": "0.10.0",
+      "package": "pkg:clod/com.clodhub/guided-tour",
+      "version": "0.11.0",
       "ports": [
         {
           "id": "controls",
           "name": "Controls",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/controls",
+          "type": "com.clodhub/controls",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -29,7 +29,7 @@
           "name": "Preferences",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/preferences",
+          "type": "com.clodhub/preferences",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -39,7 +39,7 @@
           "name": "Language",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/language",
+          "type": "com.clodhub/language",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -49,7 +49,7 @@
           "name": "Guided tour",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/guided-tour",
+          "type": "com.clodhub/guided-tour",
           "version": "1.0.0"
         }
       ],
@@ -67,7 +67,7 @@
           "name": "Guided tour",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/guided-tour",
+          "type": "com.clodhub/guided-tour",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -77,7 +77,7 @@
           "name": "Controls",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/controls",
+          "type": "com.clodhub/controls",
           "version": "1.0.0"
         },
         {
@@ -85,7 +85,7 @@
           "name": "Preferences",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/preferences",
+          "type": "com.clodhub/preferences",
           "version": "1.0.0"
         },
         {
@@ -93,7 +93,7 @@
           "name": "Language",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/language",
+          "type": "com.clodhub/language",
           "version": "1.0.0"
         }
       ],
@@ -104,7 +104,7 @@
     {
       "id": "component",
       "name": "Guided tour",
-      "definition": "clodhub.guided-tour",
+      "definition": "com.clodhub.guided-tour",
       "configuration": {}
     },
     {

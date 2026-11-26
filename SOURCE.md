@@ -19,9 +19,9 @@ The recipe's guides mix the mechanism with poker lessons. The mechanism is kept 
 
 ## Android
 
-- `implementation/android/src/main/java/ae/tour/TourModel.kt` <- `android/app/src/main/java/app/ourapps/ourpoker/ui/Guide.kt:65-106` (ids, steps as resource ids -> translation keys) and the matching queue in `TableViewModel.kt:54-62, 85, 177-190` (`beginner`, `guides`, `want`, `guideDone`); same model as Apple and web.
-- `implementation/android/src/main/java/ae/tour/TourOverlay.kt` <- `Guide.kt:108-175` (`GuideAnchors`, `Modifier.guideAnchor`, `GuideOverlay` with `animateRectAsState`). Left behind: `GuideId.forTable` and `steps` (`Guide.kt:65-106`, poker), `DoubleTapDots` (`177-184`).
-- `implementation/android/src/main/java/ae/tour/LessonsJson.kt` <- new (`generated-platform`): reads the lessons file; `PreferencesTourStorage` keeps flags in `SharedPreferences` like the recipe's `prefs`.
+- `implementation/android/src/main/java/com/clodhub/tour/TourModel.kt` <- `android/app/src/main/java/app/ourapps/ourpoker/ui/Guide.kt:65-106` (ids, steps as resource ids -> translation keys) and the matching queue in `TableViewModel.kt:54-62, 85, 177-190` (`beginner`, `guides`, `want`, `guideDone`); same model as Apple and web.
+- `implementation/android/src/main/java/com/clodhub/tour/TourOverlay.kt` <- `Guide.kt:108-175` (`GuideAnchors`, `Modifier.guideAnchor`, `GuideOverlay` with `animateRectAsState`). Left behind: `GuideId.forTable` and `steps` (`Guide.kt:65-106`, poker), `DoubleTapDots` (`177-184`).
+- `implementation/android/src/main/java/com/clodhub/tour/LessonsJson.kt` <- new (`generated-platform`): reads the lessons file; `PreferencesTourStorage` keeps flags in `SharedPreferences` like the recipe's `prefs`.
 
 ## Tests
 

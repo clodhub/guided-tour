@@ -1,6 +1,6 @@
-package ae.tour
+package com.clodhub.tour
 
-import ae.controls.LocalControlsTheme
+import com.clodhub.controls.LocalControlsTheme
 import androidx.compose.animation.core.animateRectAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background

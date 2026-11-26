@@ -343,7 +343,7 @@ test("a consumer runs a sample tour without any application", () => {
 test("the OpenRPC interface describes the lessons file, the tour and the exported functions", async () => {
   const doc = JSON.parse(readFileSync(new URL("../interfaces/guided-tour.json", import.meta.url), "utf8"));
   assert.equal(doc.openrpc, "1.3.2");
-  assert.deepEqual([doc.info.title, doc.info.version], ["ae/guided-tour", "1.0.0"]);
+  assert.deepEqual([doc.info.title, doc.info.version], ["com.clodhub/guided-tour", "1.0.0"]);
   const { Lesson, Step, TourKeys, TourView: viewShape } = doc.components.schemas;
   const id = new RegExp(Lesson.properties.id.pattern), anchor = new RegExp(Step.properties.anchor.pattern);
   for (const lesson of parseLessons(lessonText).lessons) {
