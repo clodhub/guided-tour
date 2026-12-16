@@ -1,0 +1,29 @@
+{
+  "generator": {
+    "path": "classes/stage_tour_theme.py",
+    "digest": "c0629a4259abaa3bb0816f79711b881ceee9a9411a00c96864027b97773d5912"
+  },
+  "inputs": {
+    "classes/stage_tour_theme.py": "c0629a4259abaa3bb0816f79711b881ceee9a9411a00c96864027b97773d5912",
+    "components/guided-tour/implementation/web/tour-model.ts": "6719d0eb096f84dde61316365b23a9e74ada197fc3d7fb2dd414fc067254be41",
+    "components/guided-tour/implementation/web/tour.css": "0e9f63afba5979a200dc7188c1003cc7825e53a61e50f604bf024c767daec72e",
+    "components/guided-tour/implementation/web/tour-view.ts": "563e4e2d3a3720a2f27bb225f78f5cc7b83e04d373d48743479825dae6fcb418",
+    "components/guided-tour/implementation/web/index.ts": "b78f4dec8f4c59e293ef8b800da848ee3ae8b8d15d01f8c586fa07b3f64ad8e0",
+    "components/guided-tour/implementation/apple/Sources/TourOverlay.swift": "4dd5bec3a26db7bcbdb00dc318ed6c4cac1e5c7339894e3792b35dedf633e439",
+    "components/guided-tour/implementation/apple/Sources/TourModel.swift": "3b41e80750989cfd8a2308ba1fe8f7064a3dd0e219601586b8e76412c2dff33f",
+    "components/guided-tour/implementation/android/src/main/java/com/clodhub/tour/TourOverlay.kt": "a1ab2539150f2bb13082315f982e763f70b437f62972500e4ea11b251c65b628",
+    "components/guided-tour/implementation/android/src/main/java/com/clodhub/tour/TourModel.kt": "926dfa31f176b0bcff4f9f77d212425a6daa8c8908b4939299fd970a0b469171",
+    "components/guided-tour/implementation/android/src/main/java/com/clodhub/tour/LessonsJson.kt": "227627d3046e322d47c80b717b856e68c9d5c07fdb69f636c517b0488bfb3fbf"
+  },
+  "implementation": {
+    "implementation/web/tour-model.ts": "6719d0eb096f84dde61316365b23a9e74ada197fc3d7fb2dd414fc067254be41",
+    "implementation/web/tour.css": "c10e091181e3f652a261c3bff8d4ff5b9d24876778b80ec215684b7128983b87",
+    "implementation/web/tour-view.ts": "563e4e2d3a3720a2f27bb225f78f5cc7b83e04d373d48743479825dae6fcb418",
+    "implementation/web/index.ts": "b78f4dec8f4c59e293ef8b800da848ee3ae8b8d15d01f8c586fa07b3f64ad8e0",
+    "implementation/apple/Sources/TourOverlay.swift": "1830bfe4546b3f70f37d00772977a25eb3956c1dddea9963413a8eaf767c80c1",
+    "implementation/apple/Sources/TourModel.swift": "3b41e80750989cfd8a2308ba1fe8f7064a3dd0e219601586b8e76412c2dff33f",
+    "implementation/android/src/main/java/com/clodhub/tour/TourOverlay.kt": "bc121cbd661797fc64a43778d19f20bdd8ffd12fb0f50ad8228b78351071e2ed",
+    "implementation/android/src/main/java/com/clodhub/tour/TourModel.kt": "926dfa31f176b0bcff4f9f77d212425a6daa8c8908b4939299fd970a0b469171",
+    "implementation/android/src/main/java/com/clodhub/tour/LessonsJson.kt": "227627d3046e322d47c80b717b856e68c9d5c07fdb69f636c517b0488bfb3fbf"
+  }
+}
